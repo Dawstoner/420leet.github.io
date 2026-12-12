@@ -3,80 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>420leet | Player Registry</title>
+    <title>420leet | Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Game HUD -->
-    <div class="hud">
-        <div class="hud-stat">
-            <span class="hud-label">REGISTRY</span>
-            <span class="hud-value" id="registry-count">0</span>
-            <span class="hud-value" id="registry-label">PLAYERS</span>
-        </div>
-        <div class="hud-stat">
-            <span class="hud-label">STATUS</span>
-            <span class="hud-value" style="color: var(--success)">ONLINE</span>
-        </div>
-    </div>
-
     <header>
         <nav class="navbar">
             <div class="logo">420leet</div>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link active">Hub</a></li>
-                <li><a href="#players" class="nav-link">Players</a></li>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#register" class="nav-link">Register</a></li>
+                <li><a href="#login" class="nav-link">Login</a></li>
+                <li><a href="#profile" class="nav-link">Profile</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
             </ul>
-            <div class="menu-toggle" id="mobile-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+            <div class="auth-controls" id="auth-controls">
+                <button id="btn-login" class="btn">Login</button>
+                <button id="btn-logout" class="btn btn-secondary" style="display: none;">Logout</button>
             </div>
+            <button class="menu-toggle" id="menu-toggle">
+                <span></span><span></span><span></span>
+            </button>
         </nav>
     </header>
 
     <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="registry-badge">
-                <span class="badge-icon">🎮</span>
-                <span class="badge-text">PLAYER REGISTRY</span>
+        <div class="container">
+            <h1>420leet</h1>
+            <p>Create your portfolio profile and showcase your work.</p>
+            <div class="hero-actions">
+                <a href="#register" class="btn primary">Register</a>
+                <a href="#login" class="btn">Login</a>
             </div>
-            <h1>420leet <span class="highlight">Profiles</span></h1>
-            <p class="subtitle">Select a player to view their individual profile.</p>
-            <div class="player-grid" id="player-grid">
-                <!-- Player cards populated by JS -->
-            </div>
-            <a href="#players" class="btn primary">View All Players</a>
         </div>
     </section>
 
-    <section id="players" class="players">
-        <div class="section-title">
-            <h2>All Players</h2>
-            <p>Choose a player to view their separate profile.</p>
-        </div>
-        <div class="player-list" id="player-list">
-            <!-- Player list populated by JS -->
+    <section id="register" class="form-section">
+        <div class="container">
+            <h2>Register</h2>
+            <p>Create your account to get started.</p>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="reg-name">Name</label>
+                    <input type="text" id="reg-name" name="name" placeholder="Enter your name" required maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" name="email" placeholder="Enter your email" required maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" name="password" placeholder="Create a password" required minlength="6">
+                </div>
+                <button type="submit" class="btn primary">Register</button>
+            </form>
+            <div id="register-message" class="message"></div>
         </div>
     </section>
 
-    <section id="about" class="about">
-        <div class="section-title">
-            <h2>About the Registry</h2>
-            <p>Each player has their own separate profile page.</p>
+    <section id="login" class="form-section">
+        <div class="container">
+            <h2>Login</h2>
+            <p>Sign in to your account.</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn primary">Login</button>
+            </form>
+            <div id="login-message" class="message"></div>
         </div>
-        <div class="about-content">
-            <div class="about-text">
-                <p>This is a game-themed portfolio registry where every player gets their own dedicated profile page. Click on any player above to view their individual stats, quests, and skills.</p>
-                <p>To add your own profile, duplicate one of the profile files in the <code>profiles/</code> folder and customize it with your information.</p>
+    </section>
+
+    <section id="profile" class="profile-section">
+        <div class="container">
+            <h2>My Profile</h2>
+            <div id="profile-content">
+                <!-- Profile content loaded after login -->
             </div>
+            <div id="profile-not-logged-in" style="text-align: center; padding: 3rem;">
+                <p>You are not logged in.</p>
+                <a href="#login" class="btn primary">Login</a>
+                <a href="#register" class="btn">Register</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About</h2>
+            <p>420leet is a portfolio platform where you can create your own profile and showcase your work.</p>
         </div>
     </section>
 
     <footer>
-        <div class="footer-content">
-            <p>&copy; 2026 420leet Player Registry. All rights reserved.</p>
+        <div class="container">
+            <p>&copy; 2026 420leet. All rights reserved.</p>
         </div>
     </footer>
 
