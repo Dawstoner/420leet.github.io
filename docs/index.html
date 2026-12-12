@@ -3,15 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>420leet</title>
+    <title>420leet | Player Registry</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>420leet</h1>
-        <p>Welcome to 420leet.</p>
-        <a href="#" class="btn">Get Started</a>
+    <!-- Game HUD -->
+    <div class="hud">
+        <div class="hud-stat">
+            <span class="hud-label">REGISTRY</span>
+            <span class="hud-value" id="registry-count">0</span>
+            <span class="hud-value" id="registry-label">PLAYERS</span>
+        </div>
+        <div class="hud-stat">
+            <span class="hud-label">STATUS</span>
+            <span class="hud-value" style="color: var(--success)">ONLINE</span>
+        </div>
     </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">420leet</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Hub</a></li>
+                <li><a href="#players" class="nav-link">Players</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="registry-badge">
+                <span class="badge-icon">🎮</span>
+                <span class="badge-text">PLAYER REGISTRY</span>
+            </div>
+            <h1>420leet <span class="highlight">Profiles</span></h1>
+            <p class="subtitle">Select a player to view their individual profile.</p>
+            <div class="player-grid" id="player-grid">
+                <!-- Player cards populated by JS -->
+            </div>
+            <a href="#players" class="btn primary">View All Players</a>
+        </div>
+    </section>
+
+    <section id="players" class="players">
+        <div class="section-title">
+            <h2>All Players</h2>
+            <p>Choose a player to view their separate profile.</p>
+        </div>
+        <div class="player-list" id="player-list">
+            <!-- Player list populated by JS -->
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="section-title">
+            <h2>About the Registry</h2>
+            <p>Each player has their own separate profile page.</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <p>This is a game-themed portfolio registry where every player gets their own dedicated profile page. Click on any player above to view their individual stats, quests, and skills.</p>
+                <p>To add your own profile, duplicate one of the profile files in the <code>profiles/</code> folder and customize it with your information.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 420leet Player Registry. All rights reserved.</p>
+        </div>
+    </footer>
+
     <script src="js/main.js"></script>
 </body>
 </html>

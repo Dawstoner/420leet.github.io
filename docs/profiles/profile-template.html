@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name | Player Profile</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Game HUD -->
+    <div class="hud">
+        <div class="hud-stat">
+            <span class="hud-label">LEVEL</span>
+            <span class="hud-value" id="player-level">1</span>
+        </div>
+        <div class="hud-stat">
+            <span class="hud-label">XP</span>
+            <span class="hud-value" id="player-xp">0</span>
+            <span class="hud-value" id="player-xp-max">/ 1000</span>
+        </div>
+        <div class="hud-stat">
+            <span class="hud-label">PLAYER</span>
+            <span class="hud-value" id="player-name">Your Name</span>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">420leet</div>
+            <ul class="nav-links">
+                <li><a href="../index.html" class="nav-link">Registry</a></li>
+                <li><a href="#home" class="nav-link active">Profile</a></li>
+            </ul>
+            <a href="../index.html" class="btn secondary" style="margin-left: 1rem;">Back to Registry</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="player-avatar">
+                <div class="avatar-frame">
+                    <div class="avatar-placeholder">?</div>
+                </div>
+            </div>
+            <h1>Player: <span class="highlight" id="display-name">Your Name</span></h1>
+            <p class="subtitle">Developer &amp; Creator</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-label">Quests Completed</span>
+                    <span class="stat-value" id="stat-quests">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Skills Mastered</span>
+                    <span class="stat-value" id="stat-skills">0</span>
+                </div>
+            </div>
+            <a href="#quests" class="btn primary">View Quests</a>
+            <a href="#contact" class="btn secondary">Send Message</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="section-title">
+            <h2>Player Profile</h2>
+            <p>About the player behind the code.</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <p>I'm a developer focused on creating meaningful web applications and tools. I enjoy solving problems with code and turning ideas into reality.</p>
+                <p>When I'm not coding, I'm exploring new technologies and improving my craft.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="quests" class="projects">
+        <div class="section-title">
+            <h2>Completed Quests</h2>
+            <p>A selection of recent achievements.</p>
+        </div>
+        <div class="project-grid">
+            <div class="project-card quest-card" data-xp="250">
+                <div class="quest-badge">QUEST</div>
+                <div class="project-image">
+                    <div class="placeholder">Quest 1</div>
+                </div>
+                <div class="project-info">
+                    <h3>Project One</h3>
+                    <p>A web application built with modern technologies.</p>
+                    <div class="quest-reward">
+                        <span class="reward-icon">⚡</span>
+                        <span class="reward-xp">+250 XP</span>
+                    </div>
+                    <div class="tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="#" class="btn small">View Quest</a>
+                </div>
+            </div>
+            <div class="project-card quest-card" data-xp="500">
+                <div class="quest-badge">QUEST</div>
+                <div class="project-image">
+                    <div class="placeholder">Quest 2</div>
+                </div>
+                <div class="project-info">
+                    <h3>Project Two</h3>
+                    <p>A responsive portfolio website with clean design.</p>
+                    <div class="quest-reward">
+                        <span class="reward-icon">⚡</span>
+                        <span class="reward-xp">+500 XP</span>
+                    </div>
+                    <div class="tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a href="#" class="btn small">View Quest</a>
+                </div>
+            </div>
+            <div class="project-card quest-card" data-xp="750">
+                <div class="quest-badge">QUEST</div>
+                <div class="project-image">
+                    <div class="placeholder">Quest 3</div>
+                </div>
+                <div class="project-info">
+                    <h3>Project Three</h3>
+                    <p>An interactive tool for developers.</p>
+                    <div class="quest-reward">
+                        <span class="reward-icon">⚡</span>
+                        <span class="reward-xp">+750 XP</span>
+                    </div>
+                    <div class="tags">
+                        <span>JavaScript</span>
+                        <span>Node.js</span>
+                        <span>API</span>
+                    </div>
+                    <a href="#" class="btn small">View Quest</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills">
+        <div class="section-title">
+            <h2>Skill Tree</h2>
+            <p>Technologies I've mastered.</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-item" data-xp="100">
+                <div class="skill-header">
+                    <span class="skill-name">HTML5</span>
+                    <span class="skill-level">Lv.1</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 20%"></div>
+                </div>
+            </div>
+            <div class="skill-item" data-xp="200">
+                <div class="skill-header">
+                    <span class="skill-name">CSS3</span>
+                    <span class="skill-level">Lv.2</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 40%"></div>
+                </div>
+            </div>
+            <div class="skill-item" data-xp="300">
+                <div class="skill-header">
+                    <span class="skill-name">JavaScript</span>
+                    <span class="skill-level">Lv.3</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 60%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="section-title">
+            <h2>Contact Player</h2>
+            <p>Send a message to start a co-op mission.</p>
+        </div>
+        <div class="contact-content">
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Contact Code (Email)</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn primary">Send Transmission</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Your Name. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
