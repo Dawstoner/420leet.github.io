@@ -3,109 +3,252 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>420leet | Portfolio</title>
+    <meta name="description" content="420leet - Game-themed portfolio platform. Level up your profile, complete quests, unlock skills.">
+    <title>420leet | Player Portal</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="logo">420leet</div>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#register" class="nav-link">Register</a></li>
-                <li><a href="#login" class="nav-link">Login</a></li>
-                <li><a href="#profile" class="nav-link">Profile</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-            </ul>
-            <div class="auth-controls" id="auth-controls">
-                <button id="btn-login" class="btn">Login</button>
-                <button id="btn-logout" class="btn btn-secondary" style="display: none;">Logout</button>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Game HUD - Always visible at top -->
+    <header class="game-hud" role="status" aria-live="polite" aria-label="Player stats">
+        <div class="hud-container">
+            <div class="hud-stat">
+                <span class="hud-label">LEVEL</span>
+                <span class="hud-value" id="hud-level">1</span>
             </div>
-            <button class="menu-toggle" id="menu-toggle">
-                <span></span><span></span><span></span>
+            <div class="hud-stat hud-xp">
+                <span class="hud-label">XP</span>
+                <div class="xp-bar-container">
+                    <div class="xp-bar" id="hud-xp-bar" style="width: 0%"></div>
+                </div>
+                <span class="hud-xp-text" id="hud-xp-text">0 / 1000</span>
+            </div>
+            <nav class="hud-nav nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="#home" class="nav-link" data-view="home">HOME</a>
+                <a href="#profile" class="nav-link" data-view="profile">PROFILE</a>
+                <a href="#quests" class="nav-link" data-view="quests">QUESTS</a>
+                <a href="#skills" class="nav-link" data-view="skills">SKILLS</a>
+                <a href="#about" class="nav-link" data-view="about">ABOUT</a>
+            </nav>
+            <div class="auth-controls">
+                <a href="#login" class="nav-link btn btn-sm" id="btn-login" data-view="login">LOGIN</a>
+                <div id="hud-logout" style="display: none;">
+                    <button id="btn-logout" class="btn btn-sm" type="button">LOGOUT</button>
+                </div>
+            </div>
+            <div class="hud-stat" id="hud-player" style="display: none;">
+                <span class="hud-label">PLAYER</span>
+                <span class="hud-value" id="hud-player-name"></span>
+            </div>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
             </button>
-        </nav>
+        </div>
     </header>
 
-    <section id="home" class="hero">
-        <div class="container">
-            <h1>420leet</h1>
-            <p>Create your portfolio profile and showcase your work.</p>
-            <div class="hero-actions">
-                <a href="#register" class="btn primary">Register</a>
-                <a href="#login" class="btn">Login</a>
+    <main id="main-content" class="main-content" role="main">
+        <!-- Home / Landing View -->
+        <section id="view-home" class="view active" aria-labelledby="home-heading" role="region" aria-label="Home">
+            <div class="view-container">
+                <div class="view-content landing-view">
+                    <div class="landing-badge">
+                        <span class="badge-icon" aria-hidden="true">⚡</span>
+                        <span class="badge-text">PLAYER PORTAL</span>
+                    </div>
+                    <h1 id="home-heading">420leet</h1>
+                    <p class="view-subtitle">Level up your portfolio. Complete quests. Unlock skills.</p>
+                    <div class="view-actions">
+                        <a href="#register" class="btn primary" data-view="register">CREATE PROFILE</a>
+                        <a href="#login" class="btn secondary" data-view="login">LOGIN</a>
+                    </div>
+                    <div class="landing-stats">
+                        <div class="stat">
+                            <span class="stat-value" id="stat-players">0</span>
+                            <span class="stat-label">PLAYERS</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="stat-quests">0</span>
+                            <span class="stat-label">QUESTS</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="register" class="form-section">
-        <div class="container">
-            <h2>Register</h2>
-            <p>Create your account to get started.</p>
-            <form id="register-form">
-                <div class="form-group">
-                    <label for="reg-name">Name</label>
-                    <input type="text" id="reg-name" name="name" placeholder="Enter your name" required maxlength="50">
+        <!-- Register View -->
+        <section id="view-register" class="view" aria-labelledby="register-heading" role="region" aria-label="Register" hidden>
+            <div class="view-container">
+                <div class="view-content form-view">
+                    <header class="view-header">
+                        <div class="quest-badge">NEW PLAYER</div>
+                        <h2 id="register-heading">CREATE PROFILE</h2>
+                        <p class="view-subtitle">Initialize your player character</p>
+                    </header>
+                    <form id="register-form" novalidate>
+                        <div class="form-group">
+                            <label for="reg-name">PLAYER NAME</label>
+                            <input type="text" id="reg-name" name="name" placeholder="Enter your name" required maxlength="20" autocomplete="name" aria-describedby="reg-name-error" aria-required="true">
+                            <span id="reg-name-error" class="error-text" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-title">CLASS / TITLE</label>
+                            <input type="text" id="reg-title" name="title" placeholder="e.g. Full-Stack Developer" required maxlength="40" autocomplete="off" aria-describedby="reg-title-error" aria-required="true">
+                            <span id="reg-title-error" class="error-text" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-avatar">AVATAR INITIALS</label>
+                            <input type="text" id="reg-avatar" name="avatar" placeholder="e.g. JD" maxlength="2" required autocomplete="off" aria-describedby="reg-avatar-error" aria-required="true">
+                            <span id="reg-avatar-error" class="error-text" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-bio">BACKSTORY</label>
+                            <textarea id="reg-bio" name="bio" rows="3" placeholder="Tell us about yourself..." required maxlength="300" aria-describedby="reg-bio-error" aria-required="true"></textarea>
+                            <span id="reg-bio-error" class="error-text" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">EMAIL</label>
+                            <input type="email" id="reg-email" name="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="reg-email-error" aria-required="true">
+                            <span id="reg-email-error" class="error-text" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">PASSWORD</label>
+                            <input type="password" id="reg-password" name="password" placeholder="Create a password" required minlength="8" autocomplete="new-password" aria-describedby="reg-password-error reg-password-hint" aria-required="true">
+                            <span id="reg-password-error" class="error-text" aria-live="polite"></span>
+                            <span id="reg-password-hint" class="hint-text">At least 8 characters</span>
+                        </div>
+                        <button type="submit" class="btn primary btn-full">CREATE PROFILE</button>
+                    </form>
+                    <div id="register-message" class="message" role="alert" aria-live="polite"></div>
+                    <p class="view-footer">Already have a profile? <a href="#login" data-view="login">LOGIN</a></p>
                 </div>
-                <div class="form-group">
-                    <label for="reg-email">Email</label>
-                    <input type="email" id="reg-email" name="email" placeholder="Enter your email" required maxlength="100">
-                </div>
-                <div class="form-group">
-                    <label for="reg-password">Password</label>
-                    <input type="password" id="reg-password" name="password" placeholder="Create a password" required minlength="6">
-                </div>
-                <button type="submit" class="btn primary">Register</button>
-            </form>
-            <div id="register-message" class="message"></div>
-        </div>
-    </section>
-
-    <section id="login" class="form-section">
-        <div class="container">
-            <h2>Login</h2>
-            <p>Sign in to your account.</p>
-            <form id="login-form">
-                <div class="form-group">
-                    <label for="login-email">Email</label>
-                    <input type="email" id="login-email" name="email" placeholder="Enter your email" required>
-                </div>
-                <div class="form-group">
-                    <label for="login-password">Password</label>
-                    <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
-                </div>
-                <button type="submit" class="btn primary">Login</button>
-            </form>
-            <div id="login-message" class="message"></div>
-        </div>
-    </section>
-
-    <section id="profile" class="profile-section">
-        <div class="container">
-            <h2>My Profile</h2>
-            <div id="profile-content">
-                <!-- Profile content loaded after login -->
             </div>
-            <div id="profile-not-logged-in" style="text-align: center; padding: 3rem;">
-                <p>You are not logged in.</p>
-                <a href="#login" class="btn primary">Login</a>
-                <a href="#register" class="btn">Register</a>
+        </section>
+
+        <!-- Login View -->
+        <section id="view-login" class="view" aria-labelledby="login-heading" role="region" aria-label="Login" hidden>
+            <div class="view-container">
+                <div class="view-content form-view">
+                    <header class="view-header">
+                        <div class="quest-badge">RETURNING PLAYER</div>
+                        <h2 id="login-heading">ACCESS PORTAL</h2>
+                        <p class="view-subtitle">Sign in to continue your journey</p>
+                    </header>
+                    <form id="login-form" novalidate>
+                        <div class="form-group">
+                            <label for="login-email">EMAIL</label>
+                            <input type="email" id="login-email" name="email" placeholder="Enter your email" required autocomplete="email" aria-describedby="login-email-error" aria-required="true">
+                            <span id="login-email-error" class="error-text" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">PASSWORD</label>
+                            <input type="password" id="login-password" name="password" placeholder="Enter your password" required autocomplete="current-password" aria-describedby="login-password-error" aria-required="true">
+                            <span id="login-password-error" class="error-text" aria-live="polite"></span>
+                        </div>
+                        <button type="submit" class="btn primary btn-full">LOGIN</button>
+                    </form>
+                    <div id="login-message" class="message" role="alert" aria-live="polite"></div>
+                    <p class="view-footer">New player? <a href="#register" data-view="register">CREATE PROFILE</a></p>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="about" class="about-section">
-        <div class="container">
-            <h2>About</h2>
-            <p>420leet is a portfolio platform where you can create your own profile and showcase your work.</p>
-        </div>
-    </section>
+        <!-- Profile View -->
+        <section id="view-profile" class="view" aria-labelledby="profile-heading" role="region" aria-label="Profile" hidden>
+            <div class="view-container">
+                <div class="view-content profile-view">
+                    <header class="view-header">
+                        <h2 id="profile-heading">PLAYER PROFILE</h2>
+                    </header>
+                    <div id="profile-content" aria-live="polite">
+                        <!-- Profile content loaded after login -->
+                    </div>
+                    <div id="profile-not-logged-in" class="empty-state">
+                        <div class="empty-state-icon" aria-hidden="true">🎮</div>
+                        <h3>NO ACTIVE SESSION</h3>
+                        <p>Log in to access your player profile, quests, and skill tree.</p>
+                        <div class="empty-state-actions">
+                            <a href="#login" class="btn primary" data-view="login">LOGIN</a>
+                            <a href="#register" class="btn secondary" data-view="register">CREATE PROFILE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <footer>
-        <div class="container">
+        <!-- Quests View (Projects) -->
+        <section id="view-quests" class="view" aria-labelledby="quests-heading" role="region" aria-label="Quests" hidden>
+            <div class="view-container">
+                <div class="view-content quests-view">
+                    <header class="view-header">
+                        <h2 id="quests-heading">QUEST LOG</h2>
+                        <p class="view-subtitle">Completed achievements and active missions</p>
+                    </header>
+                    <div id="quests-content" class="quests-grid">
+                        <!-- Quests loaded dynamically -->
+                    </div>
+                    <div id="quests-empty" class="empty-state" style="display: none;">
+                        <div class="empty-state-icon" aria-hidden="true">📜</div>
+                        <h3>NO QUESTS YET</h3>
+                        <p>Complete projects to fill your quest log.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills View -->
+        <section id="view-skills" class="view" aria-labelledby="skills-heading" role="region" aria-label="Skills" hidden>
+            <div class="view-container">
+                <div class="view-content skills-view">
+                    <header class="view-header">
+                        <h2 id="skills-heading">SKILL TREE</h2>
+                        <p class="view-subtitle">Mastered abilities and progression</p>
+                    </header>
+                    <div id="skills-content" class="skills-tree">
+                        <!-- Skills loaded dynamically -->
+                    </div>
+                    <div id="skills-empty" class="empty-state" style="display: none;">
+                        <div class="empty-state-icon" aria-hidden="true">🌳</div>
+                        <h3>SKILL TREE LOCKED</h3>
+                        <p>Log in to view your skill progression.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About View -->
+        <section id="view-about" class="view" aria-labelledby="about-heading" role="region" aria-label="About" hidden>
+            <div class="view-container">
+                <div class="view-content about-view">
+                    <header class="view-header">
+                        <h2 id="about-heading">SYSTEM INFO</h2>
+                    </header>
+                    <div class="about-content">
+                        <p>420leet is a game-themed portfolio platform where every player gets their own profile with XP, levels, quests, and skills.</p>                        <p>Built with modern web technologies, focusing on privacy, accessibility, and user experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="game-footer" role="contentinfo">
+        <div class="footer-container">
             <p>&copy; 2026 420leet. All rights reserved.</p>
+            <p class="footer-version">v1.0.0 | PLAYER PORTAL</p>
         </div>
     </footer>
+
+    <!-- Level Up Modal -->
+    <div id="level-up-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="level-up-title" hidden>
+        <div class="modal-content">
+            <div class="modal-icon" aria-hidden="true">⬆️</div>
+            <h2 id="level-up-title">LEVEL UP!</h2>
+            <p>You reached <strong id="level-up-level">Level 2</strong></p>
+            <button id="level-up-close" class="btn primary" type="button">CONTINUE</button>
+        </div>
+    </div>
 
     <script src="js/main.js"></script>
 </body>
